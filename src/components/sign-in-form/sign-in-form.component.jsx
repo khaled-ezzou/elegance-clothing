@@ -1,32 +1,35 @@
 import { useState } from "react";
 
-import { signInWithGooglePopup, createUserDocumentFromAuth, signInAuthUserWithEmailAndPassword } from "../../utils/firebase/firebase.utils.js";
-
 import FormInput from "../form-input/form-input.component.jsx";
 import Button from "../button/button.component.jsx";
 
+//import { UserContext } from "../../contexts/user.context.jsx";
+
+import { signInWithGooglePopup, signInAuthUserWithEmailAndPassword } from "../../utils/firebase/firebase.utils.js";
+
 import '../button/button.styles.scss';
+
+import './sign-in-form.styles.scss';
 
 const defaultFormFields = {
     email: '',
     password: '',
 }
 
-import './sign-in-form.styles.scss';
-
 const SignInForm = () => {
     const [formFields, setFormFields] = useState(defaultFormFields);
     const { email, password} = formFields;
 
-    console.log(formFields);
+    //const { setCurrentUser } = useContext(UserContext);
 
     const resetFormFields = () => {
         setFormFields(defaultFormFields);
     };
 
     const signInWithGoogle = async () => {
-        const {user} = await signInWithGooglePopup();
-        await createUserDocumentFromAuth(user)
+        await signInWithGooglePopup();
+        //setCurrentUser(user); // catch user to context when signing in
+
     }
 
     const handleSubmit = async (event) => {
@@ -34,8 +37,10 @@ const SignInForm = () => {
 
 
         try {
-            const response = await signInAuthUserWithEmailAndPassword(email, password);
-            console.log(response);
+            await signInAuthUserWithEmailAndPassword(email, password);
+
+            //setCurrentUser(user); // to set current user when the user value comes back
+
             resetFormFields();
         } catch (error) {
             switch (error.code) {
@@ -84,6 +89,7 @@ const SignInForm = () => {
                 <div className='buttons-container'>
                     <Button type="submit">Sign In</Button>
                     <Button type='button' buttonType='google' onClick={signInWithGoogle}>Google sign in</Button>
+                    {/*type button with google to prevent error message from alerting when using popup sign in method*/}
                 </div>
             </form>
         </div>

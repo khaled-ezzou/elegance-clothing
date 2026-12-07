@@ -13,28 +13,31 @@ const defaultFormFields = {
 }
 
 import './sign-up-form.styles.scss';
+// import {UserContext} from "../../contexts/user.context.jsx";
 
 const SignUpForm = () => {
     const [formFields, setFormFields] = useState(defaultFormFields);
     const {displayName, email, password, confirmPassword} = formFields;
 
-    console.log(formFields);
+    //const { setCurrentUser } = useContext(UserContext);
 
     const resetFormFields = () => {
         setFormFields(defaultFormFields);
     };
 
     const handleSubmit = async (event) => {
-        event.preventDefault();
+        event.preventDefault(); //stops any default behavior from the form and we handle it ourselves
 
         if(password !== confirmPassword) {
           alert('Passwords don\'t match');
           return;
-        };
+        }
 
         try {
+            // user coming when we sign up and it's name if null
             const {user} = await createAuthUserWithEmailAndPassword(email, password);
-
+            //setCurrentUser(user);
+            // to update name from null to what got written in the form fields
             await createUserDocumentFromAuth(user, { displayName });
             resetFormFields();
         } catch (error) {
@@ -46,9 +49,9 @@ const SignUpForm = () => {
         }
     }
 
-    const handleChange = (event) => {
+    const handleChange = (event) => { // whenever input changes it's called
         const {name, value} = event.target;
-
+                                           // updates only the field we type in
         setFormFields({...formFields, [name]: value})
     };
 
@@ -57,7 +60,7 @@ const SignUpForm = () => {
             <h2>Don't have an account?</h2>
             <span>Sign up with your email and password</span>
             <form onSubmit={handleSubmit}>
-                <FormInput label='Display Name' type="text" required onChange={handleChange} name='displayName' value={displayName}/>
+                <FormInput label='Display Name' type="text" required onChange={handleChange}  name='displayName' value={displayName}/> {/*used name in each form input to let the handleChange know which event is firing of the defaultFields */}
 
                 <FormInput label='Email' type="email" required onChange={handleChange} name='email' value={email}/>
 

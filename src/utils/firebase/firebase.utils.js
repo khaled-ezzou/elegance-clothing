@@ -1,7 +1,6 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth, signInWithRedirect, signInWithPopup, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
+import { getAuth, signInWithPopup, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth';
 import {  getFirestore, doc, getDoc, setDoc } from 'firebase/firestore'
-
 
 const firebaseConfig = {
     apiKey: "AIzaSyCf77JUcb1DtF4DkRNshbLosGnCLNfhr_Y",
@@ -12,36 +11,40 @@ const firebaseConfig = {
     appId: "1:939167040790:web:d4aeaac1a5dad463fe7c37"
 };
 
-const fireBaseApp = initializeApp(firebaseConfig);
+const fireBaseApp = initializeApp(firebaseConfig); // fireBaseApp is the SDK itself
 
-const googleProvider = new GoogleAuthProvider();
+const googleProvider = new GoogleAuthProvider(); // Initialize a provider in order to use google Authentication service
 
 googleProvider.setCustomParameters({
-    prompt: "select_account"
+    prompt: "select_account" // forces user to select an account
 });
 
-export const auth = getAuth();
-export const signInWithGooglePopup = () => signInWithPopup(auth, googleProvider);
-export const signInWithGoogleRedirect = () => signInWithRedirect(auth, googleProvider);
+export const auth = getAuth(); // export our authentication using an instance we created because we need one authentication for different providers
+// auth used for configuration with firebase
+export const signInWithGooglePopup = () => signInWithPopup(auth, googleProvider); // here auth manages overall user session while googleProvider holds the specific settings required to authenticate with google;
+
 
 export const db = getFirestore();
 
 export const createUserDocumentFromAuth = async (userAuth, additionalInformation) => {
     const userDocRef = doc(db, 'users', userAuth.uid);
+    // userDocRef is a special object that Firestore uses when talking about actual instance of a document model
+    // userAuth.uid come from sign in with pop up - UserCredentialImp => user => uid (unique ID identifier)
+    // to check if the doc exists db we pass db and userAuth is the response from firebase we get and uid is the unique identifier we get in the response user object when we sign in
 
-    console.log(userDocRef);
+    console.log(userDocRef); // we get reference object in the database that we get and set data to
 
-    const userSnapshot = await getDoc(userDocRef);
+    const userSnapshot = await getDoc(userDocRef); // snapshot is the way to check if the reference we get exists in our database (it's like a screen snapshot)
     console.log(userSnapshot);
-    console.log(userSnapshot.exists());
+    console.log(userSnapshot.exists()); // checks if user exists in our database
 
     if(!userSnapshot.exists()) {
-        const { displayName, email } = userAuth;
+        const { displayName, email } = userAuth; // if it doesn't exist
         const createdAt = new Date();
 
         try {
             await setDoc(userDocRef, {
-                displayName,
+                displayName, // overrides null values
                 email,
                 createdAt,
                 ...additionalInformation
@@ -62,3 +65,7 @@ export const signInAuthUserWithEmailAndPassword = async (email, password) => {
     if(!email || !password) return;
     return await signInWithEmailAndPassword(auth, email, password)
 }
+
+export const signOutUser = async () => await signOut(auth);
+
+export const onAuthChangedListener = (callback) => onAuthStateChanged(auth, callback);
