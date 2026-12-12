@@ -10,7 +10,6 @@ import {CartContext} from "../../contexts/cart.context.jsx";
 import CrownLogo from '../../assets/crown.svg?react'; {/*check router video 7*/}
 import { signOutUser } from "../../utils/firebase/firebase.utils.js";
 
-
 import './navigation.styles.scss';
 
 // import {ReactComponent as CrownLogo} from '../../assets/crown.svg'
@@ -32,7 +31,8 @@ const Navigation = () => {
                             <span className='nav-link' onClick={signOutUser}>SIGN OUT</span>
                         ) : (
                             <Link className='nav-link' to='/auth'>SIGN IN</Link>
-                        )}
+                        )
+                    }
                     <CartIcon/>
                 </div>
                 {isCartOpen && <CartDropdown/>}

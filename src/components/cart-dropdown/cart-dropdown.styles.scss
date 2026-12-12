@@ -1,7 +1,9 @@
 .cart-dropdown-container {
+  box-sizing: border-box;
   position: absolute;
-  width: 240px;
-  height: 340px;
+  width: 260px;
+  min-height: 340px;
+  max-height: 420px;
   display: flex;
   flex-direction: column;
   padding: 20px;
@@ -13,17 +15,21 @@
 
   .empty-message {
     font-size: 18px;
-    margin: 50px auto;
+    margin: auto;
+    text-align: center;
   }
 
   .cart-items {
-    height: 240px;
+    max-height: 240px;
     display: flex;
     flex-direction: column;
-    overflow: scroll;
+    overflow-y: auto;
+    overflow-x: hidden;
   }
 
   button {
     margin-top: auto;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 }

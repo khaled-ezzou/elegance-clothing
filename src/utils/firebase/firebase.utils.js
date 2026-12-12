@@ -23,7 +23,6 @@ export const auth = getAuth(); // export our authentication using an instance we
 // auth used for configuration with firebase
 export const signInWithGooglePopup = () => signInWithPopup(auth, googleProvider); // here auth manages overall user session while googleProvider holds the specific settings required to authenticate with google;
 
-
 export const db = getFirestore();
 
 export const createUserDocumentFromAuth = async (userAuth, additionalInformation) => {
@@ -68,4 +67,4 @@ export const signInAuthUserWithEmailAndPassword = async (email, password) => {
 
 export const signOutUser = async () => await signOut(auth);
 
-export const onAuthChangedListener = (callback) => onAuthStateChanged(auth, callback);
+export const onAuthChangedListener = (callback) => onAuthStateChanged(auth,callback);
