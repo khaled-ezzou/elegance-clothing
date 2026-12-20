@@ -10,16 +10,16 @@ const ProductCard = ({product}) => {
     const {name, price, imageUrl} = product;
     const { addItemToCart } = useContext(CartContext)
 
-    const addProductToCart = () => addItemToCart(product)
+    const addProductToCart = () => addItemToCart(product) // this is the function that takes the product that is essentially in the productsContext to pass it to the dropdown
 
     return (
-        <div className="product-card-container">
+        <div className='product-card-container'>
             <img src={imageUrl} alt={`${name}`}/>
-            <div className="footer">
-                <span className="name">{name}</span>
-                <span className="price">{price}</span>
+            <div className='footer'>
+                <span className='name'>{name}</span>
+                <span className='price'>{price}</span>
             </div>
-            <Button buttonType="inverted" onClick={addProductToCart}>Add to card</Button>
+            <Button buttonType='inverted' onClick={addProductToCart}>Add to card</Button>
         </div>
     );
 }
