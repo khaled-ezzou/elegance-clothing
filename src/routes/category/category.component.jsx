@@ -5,7 +5,7 @@ import ProductCard from "../../components/product-card/product-card.component.js
 
 import {CategoriesContext} from "../../contexts/categories.context.jsx";
 
-import './category.styles.scss';
+import {CategoryContainer, Title} from './category.styles';
 
 const Category = () => {
     const {category} = useParams();
@@ -23,8 +23,8 @@ const Category = () => {
 
     return(
         <Fragment>
-            <h2 className='category-title'>{category.toUpperCase()}</h2>
-            <div className='category-container'>
+            <Title>{category.toUpperCase()}</Title>
+            <CategoryContainer>
                 {
                     // when app first mount categoriesMap is an {}
                     // CategoriesContext fetches data asynchronously
@@ -33,7 +33,7 @@ const Category = () => {
                     products && // if products undefined don't render and only render if it has a value
                     products.map((product) => <ProductCard key={product.id} product={product}/>)
                 }
-            </div>
+            </CategoryContainer>
         </Fragment>
     )
 };
