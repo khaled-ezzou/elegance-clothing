@@ -1,6 +1,6 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth, signInWithPopup, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth';
-import {  getFirestore, doc, getDoc, setDoc } from 'firebase/firestore'
+import {  getFirestore, doc, getDoc, setDoc, collection, writeBatch, query, getDocs } from 'firebase/firestore'
 
 const firebaseConfig = {
     apiKey: "AIzaSyCf77JUcb1DtF4DkRNshbLosGnCLNfhr_Y",
@@ -24,6 +24,36 @@ export const auth = getAuth(); // export our authentication using an instance we
 export const signInWithGooglePopup = () => signInWithPopup(auth, googleProvider); // here auth manages overall user session while googleProvider holds the specific settings required to authenticate with google;
 
 export const db = getFirestore();
+
+export const addCollectionAndDocuments = async (collectionKey, objectsToAdd) => {
+    const collectionRef = collection(db, collectionKey);
+    // create a batch to add our objects to line 29 in one successful transaction
+    const batch = writeBatch(db);
+    // batch instance allow us to attach set, add ...etc
+    objectsToAdd.forEach((object) => {
+        const docRef = doc(collectionRef, object.title.toLowerCase());
+        batch.set(docRef, object);
+    });
+    await batch.commit();
+    console.log('done')
+};
+
+export const getCategoriesAndDocuments = async () => {
+    // builds a collection reference pointing to 'categories' collection using initialized db instance
+    const collectionRef = collection(db, 'categories');
+    // wraps the reference in a firestore query object. targeting all documents in the collection
+    const q = query(collectionRef);
+
+    const querySnapshot = await getDocs(q);
+    // querySnapshot.docs gives an array
+    const categoryMap = querySnapshot.docs.reduce((acc, docSnapshot) => {
+        const {title, items} = docSnapshot.data();
+        acc[title.toLowerCase()] = items;
+        return acc
+    }, {});
+    
+    return categoryMap;
+}
 
 export const createUserDocumentFromAuth = async (userAuth, additionalInformation) => {
     const userDocRef = doc(db, 'users', userAuth.uid);

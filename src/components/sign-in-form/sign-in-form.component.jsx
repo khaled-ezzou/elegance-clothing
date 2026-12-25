@@ -1,11 +1,11 @@
 import { useState } from "react";
 
 import FormInput from "../form-input/form-input.component.jsx";
-import Button from "../button/button.component.jsx";
+import Button, {BUTTON_TYPE_CLASSES} from "../button/button.component.jsx";
 
 import { signInWithGooglePopup, signInAuthUserWithEmailAndPassword } from "../../utils/firebase/firebase.utils.js";
 
-import '../button/button.styles.scss';
+import '../button/button.styles.jsx';
 
 import './sign-in-form.styles.scss';
 
@@ -79,7 +79,7 @@ const SignInForm = () => {
                 <FormInput label='Password' type="password" required onChange={handleChange} name='password' value={password}/>
                 <div className='buttons-container'>
                     <Button type="submit">Sign In</Button>
-                    <Button type='button' buttonType='google' onClick={signInWithGoogle}>Google sign in</Button>
+                    <Button type='button' buttonType={BUTTON_TYPE_CLASSES.google} onClick={signInWithGoogle}>Google sign in</Button>
                     {/*type button with google to prevent error message from alerting when using popup sign in method*/}
                 </div>
             </form>
